@@ -1,0 +1,54 @@
+//projection;
+//strict ( 2 );
+//use draft;
+//
+//define behavior for ZC_ROOM_BOOK_H_157 alias BookingHdr
+//{
+//  use create;
+//  use update;
+//  use delete;
+//
+//  use action Edit;
+//  use action Resume;
+//  use action Prepare;
+//  use action Activate;
+//  use action Discard;
+//
+//  use association _BookingItem { create; with draft; }
+//}
+//
+//define behavior for ZC_ROOM_BOOK_I_157 alias BookingItm
+//{
+//  use update;
+//  use delete;
+//
+//  use association _BookingHeader { with draft; }
+//}
+projection;
+strict ( 2 );
+use draft;
+
+// --- HEADER PROJECTION ---
+define behavior for ZC_ROOM_BOOK_H_157 alias BookingHdr
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Prepare;
+  use action Resume;
+
+  use association _BookingItem { create; with draft; }
+}
+
+// --- ITEM PROJECTION ---
+define behavior for ZC_ROOM_BOOK_I_157 alias BookingItm
+{
+  use update;
+  use delete;
+
+  use association _BookingHeader { with draft; }
+}

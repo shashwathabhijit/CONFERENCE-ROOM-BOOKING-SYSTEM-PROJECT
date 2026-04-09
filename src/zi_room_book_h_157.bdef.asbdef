@@ -1,0 +1,167 @@
+//unmanaged implementation in class zbp_i_room_book_h_157 unique;
+//strict ( 2 );
+//with draft;
+//
+//define behavior for ZI_ROOM_BOOK_H_157 alias BookingHdr
+//implementation in class zbp_h_room_b_157 unique
+//draft table zdroom_h_157
+//lock master total etag LocalLastChangedAt
+//authorization master ( instance )
+//etag master LocalLastChangedAt
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+//  draft action Activate optimized;
+//  draft action Discard;
+//
+//  field ( readonly ) BookingId;
+//
+//  association _BookingItem { create; with draft; }
+//}
+//
+//define behavior for ZI_ROOM_BOOK_I_157 alias BookingItm
+//implementation in class zbp_i_room_b_157 unique
+//draft table zdroom_i_157
+//lock dependent by _BookingHeader
+//authorization dependent by _BookingHeader
+//etag master LocalLastChangedAt
+//{
+//  update;
+//  delete;
+//
+//  field ( readonly ) BookingId, ItemNumber;
+//
+//  association _BookingHeader { with draft; }
+//}
+//unmanaged implementation in class zbp_i_room_book_h_157 unique;
+//strict ( 2 );
+//with draft;
+//
+//// --- HEADER BEHAVIOR ---
+//define behavior for ZI_ROOM_BOOK_H_157 alias BookingHdr
+//implementation in class zbp_i_room_book_h_157 unique
+//draft table zdroom_h_157
+//lock master total etag LocalLastChangedAt
+//authorization master ( instance )
+//etag master LocalLastChangedAt
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+//  draft action Activate optimized;
+//  draft action Discard;
+//
+//  field ( readonly ) BookingId;
+//
+//  association _BookingItem { create; with draft; }
+//}
+//
+//// --- ITEM BEHAVIOR ---
+//define behavior for ZI_ROOM_BOOK_I_157 alias BookingItm
+//implementation in class zbp_i_room_book_I_157 unique
+//draft table zdroom_i_157
+//lock dependent by _BookingHeader
+//authorization dependent by _BookingHeader
+//etag master LocalLastChangedAt
+//{
+//  update;
+//  delete;
+//
+//  field ( readonly ) BookingId, ItemNumber;
+//
+//  association _BookingHeader { with draft; }
+//}
+//unmanaged implementation in class zbp_i_room_book_h_157 unique;
+//strict ( 2 );
+//with draft;
+//
+//// --- HEADER BEHAVIOR ---
+//define behavior for ZI_ROOM_BOOK_H_157 alias BookingHdr
+//implementation in class zbp_i_room_book_h_157 unique
+//draft table zdroom_h_157
+//lock master total etag LocalLastChangedAt
+//authorization master ( instance )
+//etag master LocalLastChangedAt
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//
+//  draft action Edit;
+//  draft action Resume;
+//  draft determine action Prepare;
+//  draft action Activate optimized;
+//  draft action Discard;
+//
+//  field ( readonly ) BookingId;
+//
+//  association _BookingItem { create; with draft; }
+//}
+//
+//// --- ITEM BEHAVIOR ---
+//define behavior for ZI_ROOM_BOOK_I_157 alias BookingItm
+//implementation in class zbp_i_room_book_i_157 unique
+//draft table zdroom_i_157
+//lock dependent by _BookingHeader
+//authorization dependent by _BookingHeader
+//etag master LocalLastChangedAt
+//{
+//  update;
+//  delete;
+//
+//  field ( readonly ) BookingId, ItemNumber;
+//
+//  association _BookingHeader { with draft; }
+//}
+unmanaged implementation in class zbp_i_room_book_h_157 unique;
+strict ( 2 );
+with draft;
+
+// --- HEADER BEHAVIOR ---
+define behavior for ZI_ROOM_BOOK_H_157 alias BookingHdr
+implementation in class zbp_i_room_book_h_157 unique
+draft table zdroom_h_157
+lock master total etag LocalLastChangedAt
+authorization master ( instance )
+etag master LocalLastChangedAt
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  draft action Activate optimized;
+  draft action Discard;
+
+  field ( readonly : update ) BookingId;
+
+  association _BookingItem { create; with draft; }
+}
+
+// --- ITEM BEHAVIOR ---
+define behavior for ZI_ROOM_BOOK_I_157 alias BookingItm
+implementation in class zbp_i_room_book_i_157 unique
+draft table zdroom_i_157
+lock dependent by _BookingHeader
+authorization dependent by _BookingHeader
+etag master LocalLastChangedAt
+{
+  update;
+  delete;
+
+  field ( readonly ) BookingId;
+  field ( readonly : update ) ItemNumber;
+
+  association _BookingHeader { with draft; }
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def for Room Booking'
+define service ZUI_ROOM_BOOKING_157 {
+  expose ZC_ROOM_BOOK_H_157;
+  expose ZC_ROOM_BOOK_I_157;
+}
